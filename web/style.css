@@ -1,0 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  font-style: normal;
+  box-sizing: border-box;
+  font-optical-sizing: auto;
+  font-variation-settings: "MONO" 1;
+  font-family: "Google Sans Code", monospace;
+  color: white;
+}
+
+body {
+  height: 100svh;
+  background-color: black;
+}
+
+main {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+button,
+input {
+  color: black;
+}
+
+video {
+  width: 320px;
+  height: 320px;
+}

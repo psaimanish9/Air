@@ -60,6 +60,8 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 
+		log.Printf("Received msg %s", string(msg))
+
 		mu.Lock()
 		for client := range rooms[roomID] {
 			if client == conn {
@@ -78,6 +80,8 @@ func handleWebSocket(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	http.HandleFunc("/ws", handleWebSocket)
+
+	http.Handle("/", http.FileServer(http.Dir("../web")))
 
 	log.Println("Signaling server running on http://localhost:8080/ws")
 	log.Fatal(http.ListenAndServe(":8080", nil))
